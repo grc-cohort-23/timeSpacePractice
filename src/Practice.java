@@ -1,14 +1,15 @@
 import java.util.ArrayList;
-import java.util.List;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 
 public class Practice {
 
-  // Time Complexity:
-  // Space Complexity:
+  // Time Complexity: O(n)
+  // Space Complexity: O(n)
   // Remember to define your variables!
+  // n= len of array
   public static List<Integer> findEvens(int[] array) {
     List<Integer> evens = new ArrayList<>();
     for (int num : array) {
@@ -20,9 +21,10 @@ public class Practice {
   }
 
   // Assume a rectangular array where #rows <= #cols
-  // Time Complexity:
-  // Space Complexity: 
+  // Time Complexity: O(n)
+  // Space Complexity: O(1)
   // Remember to define your variables!
+  // n = number of rows
   public static int sumDiagonal(int[][] matrix) {
     int sum = 0;
     for (int i = 0; i < matrix.length; i++) {
@@ -32,9 +34,10 @@ public class Practice {
   }
   
 
-  // Time Complexity: 
-  // Space Complexity: 
+  // Time Complexity: O(n)
+  // Space Complexity: O(n)
   // Remember to define your variables!
+  // n = array length 
   public static <T> Map<T, Integer> countFrequencies(T[] array) {
     Map<T, Integer> frequencies = new HashMap<>();
     for (T val : array) {
@@ -43,9 +46,9 @@ public class Practice {
     return frequencies;
   }
 
-  // Time Complexity: 
-  // Space Complexity: 
-  // Remember to define your variables!
+  // Time Complexity: O(n)
+  // Space Complexity: O(n)
+  // Remember to define your variables! n = n*n
   public static List<Integer> evensToSquare(int n) {
     List<Integer> evens = new ArrayList<>();
     for(int i = 0; i <= n*n; i+=2) {
@@ -54,9 +57,9 @@ public class Practice {
     return evens;
   }
 
-  // Time Complexity:
-  // Space Complexity:
-  // Remember to define your variables!
+  // Time Complexity:O(n)
+  // Space Complexity:O(n^2)
+  // Remember to define your variables! n = map length
   public static List<Integer> concatVals(Map<Integer, List<Integer>> map) {
     List<Integer> result = new ArrayList<>();
 
@@ -68,9 +71,9 @@ public class Practice {
     return result;
   }
 
-  // Time Complexity:
-  // Space Complexity:
-  // Remember to define your variables!
+  // Time Complexity: O(1)
+  // Space Complexity: O(1)
+  // Remember to define your variables! n does not exist
   public static List<Character> septuple(char c) {
     List<Character> result = new ArrayList<>();
     for(int i = 0; i < 7; i++) {
@@ -79,18 +82,18 @@ public class Practice {
     return result;
   }
 
-  // Time Complexity:
-  // Space Complexity:
-  // Remember to define your variables!
+  // Time Complexity:O(r* c)
+  // Space Complexity:O(r* c)
+  // Remember to define your variables! r= rows c=cols
   public static char[][] initCharRect(int rows, int cols) {
     return new char[rows][cols];
   }
 
   // Assume all strings in strs are of length s
   // Hint: charAt is an O(1) operation in both time and space
-  // Time Complexity:
-  // Space Complexity:
-  // Remember to define your variables!
+  // Time Complexity: O(n*m)
+  // Space Complexity: O(n*m) 
+  // Remember to define your variables! n = strs.length m = str.legnth()
   public static List<Character> concatStrings(List<String> strs) {
     List<Character> concat = new ArrayList<>();
     for(String str : strs) {
@@ -101,8 +104,8 @@ public class Practice {
     return concat;
   }
 
-  // Time Complexity:
-  // Space Complexity: 
+  // Time Complexity:O(1)
+  // Space Complexity: O(1)
   // Remember to define your variables!
   public static int cubic(int n, int a, int b, int c, int d) {
     int result = d;
@@ -122,8 +125,8 @@ public class Practice {
    * 
    * Once you finish, WRITE TESTS FOR IT in PracticeTest.java
    * 
-   * Time Complexity: 
-   * Space Complexity: 
+   * Time Complexity: O(n)
+   * Space Complexity: O(n) n= length of nums
    * 
    * @param nums An array of integers
    * @return the integer that shows up most commonly
@@ -131,7 +134,23 @@ public class Practice {
   public static int mostCommonTimeEfficient(int[] nums) {
     // TODO: Complete this method with an implementation that runs
     // in O(n) time. n = nums.length
-    return -1;
+    HashMap<Integer, Integer> intMap = new HashMap<>();
+    for(Integer number : nums) {
+      if(intMap.containsKey(number) ) {
+        intMap.put(number, intMap.get(number) + 1);
+      } else {
+        intMap.put(number, 1);
+      }
+    }
+   int maxCount = 0;
+   int mostCommon = 0;
+    for(Integer number : intMap.keySet()) {
+      if(intMap.get(number) > maxCount) {
+        maxCount = intMap.get(number);
+        mostCommon = number;
+      }
+    }
+    return mostCommon;
   }
 
   /**
@@ -143,15 +162,35 @@ public class Practice {
    * 
    * Once you finish, WRITE TESTS FOR IT in PracticeTest.java
    * 
-   * Time Complexity: 
-   * Space Complexity: 
-   * 
+   * Time Complexity: O(n^2)
+   * Space Complexity: O(1)
+   * n= length of num
    * @param nums An array of integers
    * @return the integer that shows up most commonly
    */
   public static int mostCommonSpaceEfficient(int[] nums) {
     // TODO: Complete this method with an implementation that runs
     // in O(1) space.
-    return -1;
+
+      int maxCount = 0;
+      int mostCommon = nums[0];
+
+      for (int i = 0; i < nums.length; i++) {
+        int count = 0;
+
+        for (int j = 0; j < nums.length; j++) {
+            if (nums[j] == nums[i]) {
+                count++;
+            }
+        }
+
+        if (count > maxCount) {
+            maxCount = count;
+            mostCommon = nums[i];
+        }
+    }
+
+    return mostCommon;
+  
   }
 }
